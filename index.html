@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voicely.ai — AI voice agents that answer every call, 24/7</title>
+<meta name="description" content="Voicely.ai builds AI voice agents for medspas, dental clinics and home-service businesses. Answer every call 24/7, reactivate old leads, and call new leads in seconds. Book a free discovery call." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Voicely.ai — Your front desk that never sleeps" />
+<meta property="og:description" content="AI voice agents that answer every call, book appointments, and follow up with every lead — 24/7. Built for medspas, dental clinics and home services." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="logoss.png" />
+
+<link rel="icon" href="logoss.png" />
+
+<!-- Fonts: Bricolage Grotesque (display), Inter (body), JetBrains Mono (data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Voicely.ai",
+  "description": "AI voice agents for medspas, dental clinics and home-service businesses.",
+  "url": "https://voicely.ai",
+  "logo": "logoss.png"
+}
+</script>
+
+<style>
+/* ============================================================
+   TOKENS
+============================================================ */
+:root{
+  --ink:#F1F1F5;
+  --ink-2:#E9E9F0;
+  --surface:#FFFFFF;
+  --surface-2:#F5F5FA;
+  --line:rgba(20,18,45,.10);
+  --line-2:rgba(20,18,45,.16);
+  --text:#171428;
+  --muted:#5A5872;
+  --muted-2:#8B89A1;
+
+  --blue:#3E6FF0;
+  --violet:#6B4DF0;
+  --magenta:#9B43E8;
+  --coral:#EF4368;
+  --coral-2:#FF5C7A;
+
+  --grad:linear-gradient(118deg,#3E6FF0 0%,#6B4DF0 52%,#9B43E8 100%);
+  --grad-soft:linear-gradient(118deg,rgba(62,111,240,.12),rgba(155,67,232,.12));
+  --grad-coral:linear-gradient(118deg,#FF7A59,#EF4368);
+
+  --shadow-sm:0 1px 2px rgba(20,18,45,.06);
+  --shadow-md:0 18px 40px -22px rgba(60,40,120,.20), 0 4px 14px -8px rgba(20,18,45,.10);
+  --shadow-glow:0 0 0 1px rgba(107,77,240,.10), 0 30px 70px -34px rgba(107,77,240,.28);
+
+  --r-sm:12px; --r-md:18px; --r-lg:26px; --r-xl:34px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+/* ============================================================
+   BASE
+============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.7;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+/* layered ambient gradients */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgba(62,111,240,.10), transparent 60%),
+    radial-gradient(1000px 700px at 92% 4%, rgba(155,67,232,.09), transparent 58%),
+    radial-gradient(800px 700px at 50% 108%, rgba(107,77,240,.07), transparent 60%),
+    var(--ink);
+}
+/* grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.03;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+::selection{background:rgba(124,92,255,.35);color:#fff}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* ============================================================
+   LAYOUT HELPERS
+============================================================ */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:clamp(64px,9vw,128px) 0;position:relative}
+.eyebrow{
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);
+  display:inline-flex;align-items:center;gap:9px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--grad)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.04;letter-spacing:-.03em}
+.h-sec{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.035em}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:56ch}
+.gt{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;
+  border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease);
+  will-change:transform;white-space:nowrap;
+}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(124,92,255,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(124,92,255,.85)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:#FFFFFF;color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{transform:translateY(-2px);background:#F3F1FE;border-color:var(--violet)}
+.btn-ghost:active{transform:translateY(0)}
+.btn-lg{padding:18px 32px;font-size:16px}
+
+/* generic card */
+.card{
+  background:linear-gradient(180deg,var(--surface),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-md);
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  transition:background .3s var(--ease),backdrop-filter .3s var(--ease),border-color .3s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{height:38px;width:auto;border-radius:9px;background:#f4f4f7;padding:3px 8px;box-shadow:var(--shadow-sm)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:var(--muted);font-size:14.5px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* tubelight navbar (recreated from tubelight-navbar.tsx) */
+.tabs{
+  position:relative;display:flex;align-items:center;gap:2px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.9);
+  padding:6px;border-radius:999px;box-shadow:var(--shadow-sm);backdrop-filter:blur(10px);
+}
+.tab{
+  position:relative;z-index:2;border:none;background:none;
+  color:var(--muted);padding:9px 19px;border-radius:999px;font-size:14px;font-weight:600;
+  font-family:inherit;cursor:pointer;white-space:nowrap;transition:color .3s var(--ease);
+}
+.tab svg{display:none}                 /* icons reserved for mobile variant */
+.tab:hover,.tab:focus-visible{color:var(--text)}
+.tab.active{color:var(--violet)}
+.tab-sep{display:none}
+/* the sliding "tubelight" */
+.tab-lamp{
+  position:absolute;top:6px;bottom:6px;left:0;width:0;z-index:1;
+  border-radius:999px;background:rgba(124,92,255,.13);opacity:0;
+  transition:left .45s cubic-bezier(.34,1.4,.64,1),width .45s cubic-bezier(.34,1.4,.64,1),opacity .3s;
+  pointer-events:none;
+}
+.tab-lamp.on{opacity:1}
+.tab-lamp .bar{
+  position:absolute;top:-3px;left:50%;transform:translateX(-50%);
+  width:34px;height:4px;border-radius:0 0 8px 8px;background:var(--grad);
+  box-shadow:0 0 14px 3px rgba(124,92,255,.8), 0 10px 28px 2px rgba(55,182,255,.45);
+}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-toggle{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;padding:9px;color:var(--text)}
+.nav-toggle svg{display:block}
+
+.mobile-menu{
+  display:none;position:fixed;inset:72px 0 auto 0;z-index:79;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:18px 24px 26px;
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 4px;color:var(--text);font-size:17px;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;margin-top:18px}
+
+/* ============================================================
+   HERO — scroll to expand
+============================================================ */
+.hero{position:relative;min-height:100svh}
+.hero-stage{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 620px at 15% 0%, rgba(62,111,240,.14), transparent 60%),
+    radial-gradient(900px 620px at 85% 100%, rgba(155,67,232,.14), transparent 60%),
+    linear-gradient(180deg,#FBFBFE,#F0EFF6);
+}
+/* WebGL plasma shader hidden on the light theme; CSS gradient above stands in */
+.hero-shader{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:none}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(120% 95% at 50% 48%, transparent 45%, rgba(241,241,245,.55) 88%, rgba(241,241,245,.92) 100%),
+    linear-gradient(180deg, rgba(241,241,245,.4), transparent 24%, rgba(241,241,245,.7));
+}
+.hero-cue{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:opacity .4s var(--ease);z-index:6;
+}
+.hero-cue .dot{width:24px;height:38px;border:1.5px solid var(--line-2);border-radius:14px;position:relative}
+.hero-cue .dot::after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:4px;height:8px;border-radius:3px;background:var(--blue);animation:scrolldot 1.6s infinite}
+@keyframes scrolldot{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}80%{opacity:0;transform:translate(-50%,12px)}}
+
+/* expanding media panel */
+.expand-media{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:320px;height:430px;max-width:95vw;max-height:86vh;
+  border-radius:24px;overflow:hidden;z-index:2;
+  border:1px solid var(--line-2);
+  background:linear-gradient(150deg,#FFFFFF,#F3F2FB);
+  box-shadow:var(--shadow-glow);
+  will-change:width,height;
+}
+.media-glow{
+  position:absolute;inset:0;opacity:.9;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(55,182,255,.30), transparent 55%),
+    radial-gradient(120% 90% at 90% 100%, rgba(177,75,255,.34), transparent 55%);
+}
+.media-grid{
+  position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(20,18,45,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(20,18,45,.05) 1px,transparent 1px);
+  background-size:38px 38px;mask-image:radial-gradient(circle at 50% 45%,#000,transparent 78%);
+}
+.call-ui{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:clamp(18px,2.4vw,30px);z-index:3;
+}
+.call-top{display:flex;align-items:center;gap:12px}
+.call-avatar{
+  width:42px;height:42px;border-radius:13px;background:var(--grad);flex:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -6px rgba(124,92,255,.8);
+}
+.call-avatar svg{width:22px;height:22px}
+.call-meta{display:flex;flex-direction:column;line-height:1.25}
+.call-meta b{font-family:var(--font-display);font-size:16px;letter-spacing:-.01em}
+.call-meta span{font-size:12.5px;color:var(--muted)}
+.live{
+  margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#12A06A;display:flex;align-items:center;gap:7px;
+}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3BE8A3;box-shadow:0 0 0 0 rgba(59,232,163,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(59,232,163,.55)}70%{box-shadow:0 0 0 9px rgba(59,232,163,0)}100%{box-shadow:0 0 0 0 rgba(59,232,163,0)}}
+
+.wave{flex:1;display:flex;align-items:center;justify-content:center;gap:5px}
+.wave i{
+  display:block;width:5px;border-radius:6px;background:var(--grad);
+  height:24px;animation:wave 1.1s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.6)}}
+.call-caption{
+  text-align:center;color:var(--muted);font-size:13.5px;font-family:var(--font-mono);
+  letter-spacing:.02em;
+}
+.call-caption b{color:var(--text);font-family:var(--font-body)}
+
+/* hero title split */
+.hero-title{
+  position:relative;z-index:4;display:flex;gap:.4em;flex-wrap:wrap;justify-content:center;
+  pointer-events:none;text-align:center;padding:0 16px;
+  mix-blend-mode:normal;
+}
+.hero-title h1{
+  font-size:clamp(40px,9vw,104px);font-weight:800;color:var(--text);letter-spacing:-.04em;
+  will-change:transform;
+}
+
+/* hero reveal content (after expand) */
+.hero-reveal{
+  position:relative;z-index:5;text-align:center;
+  padding:0 24px clamp(40px,8vw,96px);margin-top:clamp(24px,5vw,56px);
+  opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease) .05s,transform .7s var(--ease) .05s;
+}
+.hero-reveal.show{opacity:1;transform:none}
+.hero-reveal .h1{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:1.02;
+  font-size:clamp(34px,5.6vw,68px);max-width:16ch;margin:18px auto 0;
+}
+.hero-reveal .lead{margin:22px auto 0;text-align:center;font-size:clamp(16px,1.7vw,20px)}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-assure{margin-top:20px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted-2);
+  display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.hero-assure span{display:inline-flex;align-items:center;gap:7px}
+.hero-assure span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+/* ============================================================
+   MARQUEE / NICHE BAR
+============================================================ */
+.niche-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:rgba(20,18,45,.02)}
+.niche-bar .wrap{display:flex;align-items:center;gap:clamp(24px,6vw,72px);justify-content:center;flex-wrap:wrap}
+.niche-bar .lbl{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.niche-bar .item{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:clamp(16px,2vw,21px);color:var(--text)}
+.niche-bar .item svg{width:22px;height:22px;color:var(--violet)}
+
+/* ============================================================
+   SECTION HEADER
+============================================================ */
+.sec-head{max-width:760px;margin-bottom:clamp(40px,6vw,68px)}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head .lead{margin-top:18px}
+.sec-head.center .lead{margin-left:auto;margin-right:auto}
+
+/* ============================================================
+   CALCULATOR
+============================================================ */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.calc-panel{padding:clamp(26px,3.4vw,40px)}
+.calc-controls .field{margin-bottom:30px}
+.calc-controls .field:last-child{margin-bottom:0}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.field-top label{font-weight:600;font-size:15px}
+.field-val{font-family:var(--font-mono);font-weight:700;font-size:18px;color:var(--violet);
+  background:var(--grad-soft);border:1px solid var(--line-2);padding:3px 12px;border-radius:9px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;
+  background:linear-gradient(90deg,var(--blue),var(--violet)) no-repeat;
+  background-size:var(--fill,50%) 100%;
+  border:1px solid var(--line);outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:rgba(20,18,45,.08)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-7px;
+  background:#fff;border:2px solid var(--violet);box-shadow:0 4px 12px rgba(124,92,255,.6);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--violet);box-shadow:0 4px 12px rgba(124,92,255,.6)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+
+/* results */
+.calc-result{
+  padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;justify-content:center;
+  background:
+    radial-gradient(120% 90% at 100% 0,rgba(255,92,122,.16),transparent 55%),
+    linear-gradient(180deg,var(--surface),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--r-lg);position:relative;overflow:hidden;
+}
+.calc-result .rlabel{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.calc-loss{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(48px,8vw,82px);margin:10px 0 2px;
+  background:var(--grad-coral);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-sub{color:var(--muted);font-size:14.5px}
+.calc-sub b{color:var(--coral)}
+.calc-divider{height:1px;background:var(--line);margin:26px 0}
+.calc-recover{display:flex;align-items:center;gap:14px}
+.calc-recover .rv{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em}
+.calc-missed-row{display:flex;gap:26px;margin-top:6px;flex-wrap:wrap}
+.calc-missed-row .stat b{font-family:var(--font-mono);font-size:22px;color:var(--text);display:block}
+.calc-missed-row .stat span{font-size:12.5px;color:var(--muted)}
+.calc-fine{font-size:12px;color:var(--muted-2);margin-top:22px;line-height:1.6}
+.calc-result .btn{margin-top:24px}
+
+/* ============================================================
+   SOLUTIONS
+============================================================ */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sol{padding:30px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.sol:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.sol::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s var(--ease);
+  background:radial-gradient(120% 90% at 50% 0,rgba(124,92,255,.16),transparent 60%);pointer-events:none}
+.sol:hover::after{opacity:1}
+.sol-num{font-family:var(--font-mono);font-size:12.5px;color:var(--muted-2);letter-spacing:.1em}
+.sol-icon{width:54px;height:54px;border-radius:15px;background:var(--grad);border:1px solid transparent;
+  display:flex;align-items:center;justify-content:center;margin:16px 0 20px;box-shadow:0 10px 24px -10px rgba(107,77,240,.6)}
+.sol-icon svg{width:26px;height:26px;color:#fff}
+.sol h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
+.sol p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.sol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.sol li{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.sol li svg{width:17px;height:17px;color:var(--blue);flex:none;margin-top:3px}
+
+/* ============================================================
+   TRANSCRIPT / LISTEN
+============================================================ */
+.listen{display:flex;flex-direction:column;gap:34px;max-width:960px;margin:0 auto}
+.chatbox{padding:26px;width:100%;max-width:640px;margin:0 auto}
+
+/* demo video players — vertical/phone format, shown two-up */
+.demo-row{display:flex;gap:32px;justify-content:center;align-items:flex-start;flex-wrap:wrap;width:100%}
+.demo-item{display:flex;flex-direction:column;align-items:center;gap:15px}
+.demo-item figcaption{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-align:center}
+.demo-video{position:relative;aspect-ratio:9/16;width:auto;height:min(62vh,540px);max-width:90vw;margin:0 auto;
+  border-radius:30px;overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow-glow);background:#0c0a17}
+.demo-video video{width:100%;height:100%;object-fit:cover;display:block;background:#0c0a17}
+.demo-poster{position:absolute;inset:0;border:none;cursor:pointer;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  background:linear-gradient(180deg, rgba(8,7,15,.22), rgba(8,7,15,.30) 45%, rgba(8,7,15,.62));
+  transition:opacity .4s var(--ease)}
+.demo-poster::after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.demo-video.playing .demo-poster{display:none}
+.demo-play{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 44px -12px rgba(124,92,255,.9);transition:transform .25s var(--ease)}
+.demo-play svg{width:32px;height:32px;margin-left:4px}
+.demo-play::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.demo-poster:hover .demo-play{transform:scale(1.08)}
+.demo-poster:active .demo-play{transform:scale(1.0)}
+.demo-cap{position:relative;z-index:1;font-family:var(--font-mono);font-size:13px;letter-spacing:.05em;
+  color:#d7d5ee;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.chat-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.chat-head .call-avatar{width:38px;height:38px;border-radius:11px}
+.chat-line{display:flex;margin-bottom:14px;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.chat-line.show{opacity:1;transform:none}
+.bubble{padding:12px 16px;border-radius:16px;font-size:14.5px;max-width:80%;line-height:1.5}
+.chat-line.caller{justify-content:flex-start}
+.chat-line.caller .bubble{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.chat-line.ai{justify-content:flex-end}
+.chat-line.ai .bubble{background:var(--grad);color:#fff;border-bottom-right-radius:5px;box-shadow:0 8px 22px -10px rgba(124,92,255,.7)}
+.chat-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted-2);margin-bottom:5px}
+.chat-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;font-size:13.5px;color:#12A06A;font-family:var(--font-mono)}
+.chat-foot svg{width:18px;height:18px}
+
+/* ============================================================
+   HOW IT WORKS
+============================================================ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{padding:30px;position:relative}
+.step-n{font-family:var(--font-display);font-weight:800;font-size:46px;letter-spacing:-.04em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* ============================================================
+   NICHES (images)
+============================================================ */
+.niche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.niche{border-radius:var(--r-lg);overflow:hidden;position:relative;border:1px solid var(--line);
+  min-height:420px;display:flex;align-items:flex-end;box-shadow:var(--shadow-md);
+  transition:transform .4s var(--ease)}
+.niche:hover{transform:translateY(-6px)}
+.niche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.niche .tint{position:absolute;inset:0;z-index:1;background:linear-gradient(118deg,rgba(55,182,255,.28),rgba(177,75,255,.34));mix-blend-mode:multiply}
+.niche .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(6,5,12,.92) 6%,rgba(6,5,12,.45) 42%,rgba(6,5,12,.05) 72%)}
+.niche .body{position:relative;z-index:3;padding:26px}
+.niche .kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.niche h3{font-size:24px;margin:8px 0 10px;letter-spacing:-.02em}
+.niche p{font-size:14.5px;color:#cfcde2}
+.niche ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.niche li{font-size:13.5px;color:#dad8ec;display:flex;gap:9px;align-items:center}
+.niche li svg{width:15px;height:15px;color:#9be8c6;flex:none}
+
+/* ============================================================
+   STATS
+============================================================ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-card{padding:30px 18px}
+.stat-card .n{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,5vw,52px);letter-spacing:-.04em}
+.stat-card .l{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+/* ============================================================
+   TESTIMONIAL
+============================================================ */
+.quote{max-width:880px;margin:0 auto;text-align:center;padding:clamp(34px,5vw,56px)}
+.quote p{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.025em;line-height:1.32}
+.quote .who{margin-top:26px;color:var(--muted);font-size:14.5px}
+.quote .who b{color:var(--text);font-family:var(--font-body)}
+.quote .stars{color:#FFC861;letter-spacing:3px;margin-bottom:22px;font-size:18px}
+
+/* testimonial grid */
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tcard{padding:30px;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.tcard:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.tcard .stars{color:#FFC861;letter-spacing:2px;font-size:15px;margin-bottom:16px}
+.tcard blockquote{font-size:16.5px;line-height:1.62;color:var(--text);flex:1}
+.tcard blockquote .accent{color:var(--violet);font-weight:600}
+.tcard .person{display:flex;align-items:center;gap:13px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tcard .ava{width:52px;height:52px;border-radius:50%;padding:2px;background:var(--grad);flex:none;
+  box-shadow:0 6px 16px -6px rgba(124,92,255,.6)}
+.tcard .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.tcard .pn{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.tcard .pr{color:var(--muted);font-size:13px}
+
+/* ============================================================
+   ABOUT / FOUNDER
+============================================================ */
+.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(32px,5vw,68px);align-items:center}
+.about-photo{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line-2);
+  box-shadow:var(--shadow-glow);aspect-ratio:4/5}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.about-photo .tint{position:absolute;inset:0;background:linear-gradient(120deg,rgba(55,182,255,.10),rgba(177,75,255,.16));mix-blend-mode:multiply}
+.about-photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,12,.7),transparent 42%)}
+.about-photo .badge{position:absolute;left:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+  background:rgba(8,7,15,.55);border:1px solid var(--line-2);backdrop-filter:blur(8px);padding:8px 13px;border-radius:999px}
+.about-photo .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.about-body .hi{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(22px,2.6vw,28px);color:var(--text);margin:6px 0 18px}
+.about-body p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);margin-bottom:15px;max-width:60ch}
+.about-body p .accent{color:var(--violet);font-weight:600}
+.about-sign{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.about-sign .nm{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
+.about-sign .rl{color:var(--muted);font-size:13.5px}
+.about-actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;color:var(--text);text-align:left;
+  padding:24px 4px;font-size:clamp(16px,2vw,19px);font-weight:600;font-family:var(--font-display);letter-spacing:-.01em;
+  display:flex;justify-content:space-between;align-items:center;gap:18px}
+.faq-q .ic{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),background .3s}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--grad);border-color:transparent}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{padding:0 4px 24px;color:var(--muted);font-size:15.5px}
+
+/* ============================================================
+   BOOK CTA
+============================================================ */
+.book{position:relative;overflow:hidden;border-radius:var(--r-xl);
+  background:linear-gradient(160deg,var(--surface-2),var(--ink-2));border:1px solid var(--line-2);
+  padding:clamp(36px,6vw,72px);box-shadow:var(--shadow-glow)}
+.book::before{content:"";position:absolute;inset:0;opacity:.7;
+  background:radial-gradient(80% 120% at 0 0,rgba(55,182,255,.22),transparent 55%),
+            radial-gradient(80% 120% at 100% 100%,rgba(177,75,255,.26),transparent 55%)}
+.book-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
+.book h2{font-size:clamp(30px,4.6vw,50px);letter-spacing:-.035em;line-height:1.05}
+.book .lead{margin-top:18px}
+.book-points{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:13px}
+.book-points li{display:flex;gap:11px;align-items:center;font-size:15px;color:var(--text)}
+.book-points svg{width:20px;height:20px;color:#12A06A;flex:none}
+.form{display:flex;flex-direction:column;gap:14px;background:rgba(8,7,15,.5);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:26px;backdrop-filter:blur(6px)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:6px;display:block}
+.form input,.form select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line-2);
+  border-radius:11px;padding:13px 14px;color:var(--text);font-family:inherit;font-size:14.5px;transition:border-color .2s}
+.form input::placeholder{color:var(--muted-2)}
+.form input:focus,.form select:focus{border-color:var(--blue);outline:none}
+.form .btn{margin-top:6px;width:100%}
+.form-note{font-size:12px;color:var(--muted-2);text-align:center}
+.form-success{display:none;text-align:center;padding:30px 10px}
+.form-success.show{display:block}
+.form-success svg{width:50px;height:50px;color:#3BE8A3;margin:0 auto 16px}
+.form-success h3{font-size:24px;margin-bottom:8px}
+.form-success p{color:var(--muted);font-size:15px}
+
+/* founder card + email + cal embed */
+.owner{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.owner img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 28%;
+  border:2px solid transparent;background:var(--grad) border-box;box-shadow:0 8px 20px -8px rgba(124,92,255,.7)}
+.owner .oi b{font-family:var(--font-display);font-size:16px;display:block;letter-spacing:-.01em}
+.owner .oi span{color:var(--muted);font-size:13.5px}
+.owner-email{display:inline-flex;align-items:center;gap:9px;margin-top:18px;
+  font-size:14.5px;color:var(--muted);transition:color .2s}
+.owner-email:hover{color:var(--text)}
+.owner-email svg{width:17px;height:17px;color:var(--blue)}
+.cal-embed{width:100%;min-height:640px;border-radius:var(--r-lg);overflow:visible;
+  border:1px solid var(--line-2);background:#FFFFFF;box-shadow:var(--shadow-md)}
+.cal-embed iframe{width:100%!important;border-radius:var(--r-lg)}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer{border-top:1px solid var(--line);padding:60px 0 40px;margin-top:0}
+.footer-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.footer .brand-logo{height:42px}
+.footer-col h4{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:16px}
+.footer-col a{display:block;color:var(--muted);font-size:14.5px;padding:6px 0;transition:color .2s}
+.footer-col a:hover{color:var(--text)}
+.footer-cols{display:flex;gap:64px;flex-wrap:wrap}
+.footer-about{max-width:300px}
+.footer-about p{color:var(--muted);font-size:14px;margin-top:16px}
+.footer-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;color:var(--muted-2);font-size:13px}
+
+/* ============================================================
+   REVEAL ON SCROLL
+============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:980px){
+  .calc,.listen,.book-grid{grid-template-columns:1fr}
+  .sol-grid,.steps,.niche-grid,.tgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .listen{gap:28px}
+}
+@media (max-width:860px){
+  .tabs,.nav-cta .btn{display:none}
+  .nav-toggle{display:block}
+  .nav-cta{gap:8px}
+  .form .row{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.001s !important;scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Voicely.ai home">
+      <img src="logoss.png" alt="Voicely.ai" class="brand-logo" />
+    </a>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
+      <span class="tab-lamp" id="tabLamp" aria-hidden="true"><span class="bar"></span></span>
+      <button class="tab" data-target="calculator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+        <span class="tlabel">Calculator</span>
+      </button>
+      <button class="tab" data-target="solutions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="tlabel">Solutions</span>
+      </button>
+      <span class="tab-sep" aria-hidden="true"></span>
+      <button class="tab" data-target="how">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a4 4 0 0 1 0 8H10a4 4 0 0 0 0 8h7"/></svg>
+        <span class="tlabel">How it works</span>
+      </button>
+      <button class="tab" data-target="industries">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9"/><line x1="9" y1="13" x2="9" y2="13"/><line x1="9" y1="17" x2="9" y2="17"/></svg>
+        <span class="tlabel">Industries</span>
+      </button>
+      <button class="tab" data-target="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        <span class="tlabel">About</span>
+      </button>
+      <button class="tab" data-target="faq">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+        <span class="tlabel">FAQ</span>
+      </button>
+    </div>
+    <div class="nav-cta">
+      <a href="#book" class="btn btn-primary nav-book">Book a free call</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#calculator">Calculator</a>
+  <a href="#solutions">Solutions</a>
+  <a href="#how">How it works</a>
+  <a href="#industries">Industries</a>
+  <a href="#about">About</a>
+  <a href="#faq">FAQ</a>
+  <a href="#book" class="btn btn-primary">Book a free call</a>
+</div>
+
+<span id="top"></span>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-stage" id="heroStage">
+    <canvas class="hero-shader" id="shader" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="expand-media" id="expandMedia">
+      <div class="media-glow"></div>
+      <div class="media-grid"></div>
+      <div class="call-ui">
+        <div class="call-top">
+          <div class="call-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+          </div>
+          <div class="call-meta">
+            <b>Voicely AI</b>
+            <span>Answering for Lux Medspa</span>
+          </div>
+          <div class="live">Live</div>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="call-caption"><b>Incoming call</b> &middot; booking an appointment&hellip;</div>
+      </div>
+    </div>
+
+    <div class="hero-title" id="heroTitle">
+      <h1 data-side="left">Never miss</h1>
+      <h1 data-side="right">another call</h1>
+    </div>
+
+    <div class="hero-cue" id="heroCue">
+      <span>Scroll to expand</span>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="hero-reveal" id="heroReveal">
+    <span class="eyebrow">AI voice agents for local business</span>
+    <h2 class="h1">Your front desk that <span class="gt">never sleeps</span>.</h2>
+    <p class="lead">Voicely answers every call, books appointments, and follows up with every lead — day, night, weekends and holidays. So your team can focus on the customer in front of them, not the phone.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-primary btn-lg">Book a free discovery call</a>
+      <a href="#listen" class="btn btn-ghost btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Watch the 2-min demo
+      </a>
+    </div>
+    <div class="hero-assure">
+      <span>Answers in under 2 rings</span>
+      <span>24/7 / 365</span>
+      <span>Books straight into your calendar</span>
+    </div>
+  </div>
+</header>
+
+<!-- NICHE BAR -->
+<div class="niche-bar">
+  <div class="wrap">
+    <span class="lbl">Purpose-built for</span>
+    <span class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 9 2 5 6 5c2 0 3 1 4 2 1-1 2-2 4-2 4 0 5.5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+      Medspas
+    </span>
+    <span class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5.5c-2-2.5-7-2-7 3 0 4 2 6 2.5 9 .3 1.8 2.2 1.8 2.5 0 .3-1.8.7-3 2-3s1.7 1.2 2 3c.3 1.8 2.2 1.8 2.5 0 .5-3 2.5-5 2.5-9 0-5-5-5.5-7-3z"/></svg>
+      Dental clinics
+    </span>
+    <span class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      Home services
+    </span>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<section class="section" id="calculator">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Missed-call calculator</span>
+      <h2 class="h-sec">Every missed call is a customer<br>calling <span class="gt">your competitor</span>.</h2>
+      <p class="lead">Most local businesses miss 1 in 3 calls — and never know it. Move the sliders to see what those unanswered calls are quietly costing you.</p>
+    </div>
+
+    <div class="calc reveal d1">
+      <div class="card calc-panel">
+        <div class="calc-controls">
+          <div class="field">
+            <div class="field-top">
+              <label for="calls">Calls you get per week</label>
+              <span class="field-val" id="callsVal">60</span>
+            </div>
+            <input type="range" id="calls" min="10" max="400" step="5" value="60" />
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="missed">Calls that go unanswered</label>
+              <span class="field-val" id="missedVal">30%</span>
+            </div>
+            <input type="range" id="missed" min="5" max="60" step="1" value="30" />
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="value">Average value of a new client</label>
+              <span class="field-val" id="valueVal">$350</span>
+            </div>
+            <input type="range" id="value" min="50" max="3000" step="25" value="350" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <span class="rlabel">Revenue walking out the door</span>
+        <div class="calc-loss" id="lossMonth">$0</div>
+        <p class="calc-sub">lost every month &middot; <b id="lossYear">$0 / year</b></p>
+
+        <div class="calc-divider"></div>
+
+        <div class="calc-missed-row">
+          <div class="stat"><b id="missedCalls">0</b><span>missed calls / month</span></div>
+          <div class="stat"><b id="missedCallsYr">0</b><span>missed calls / year</span></div>
+        </div>
+
+        <div class="calc-divider"></div>
+
+        <div class="calc-recover">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#12A06A" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <div>
+            <span class="rlabel">Voicely answers every one of them</span>
+            <div class="rv gt" id="recover">$0 / month recovered</div>
+          </div>
+        </div>
+
+        <a href="#book" class="btn btn-primary">Plug the leak — book a free call</a>
+        <p class="calc-fine">Estimate assumes ~40% of recovered calls become booked clients. Adjust the sliders to match your numbers — we'll map your exact opportunity on the call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Three voice agents, one front desk</span>
+      <h2 class="h-sec">Pick up every call. Revive every lead.<br>Beat every competitor to the phone.</h2>
+    </div>
+
+    <div class="sol-grid">
+      <article class="card sol reveal d1">
+        <span class="sol-num">01 / Inbound</span>
+        <div class="sol-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>AI Receptionist</h3>
+        <p>A friendly receptionist that picks up 24/7 and never puts a caller on hold.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Books, reschedules &amp; cancels appointments</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Answers pricing, hours &amp; service FAQs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Routes urgent calls &amp; takes messages</li>
+        </ul>
+      </article>
+
+      <article class="card sol reveal d2">
+        <span class="sol-num">02 / Outbound</span>
+        <div class="sol-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3>Database Reactivation</h3>
+        <p>Turn your old client list into booked appointments — without lifting a finger.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Re-engages cold &amp; lapsed clients</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Promotes offers &amp; fills slow days</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Books straight into your calendar</li>
+        </ul>
+      </article>
+
+      <article class="card sol reveal d3">
+        <span class="sol-num">03 / Speed-to-lead</span>
+        <div class="sol-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Speed-to-Lead</h3>
+        <p>When someone clicks your ad or fills a form, Voicely calls them in seconds.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Calls new leads within 60 seconds</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Qualifies &amp; books the hot ones</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Stops leads going cold or to rivals</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LISTEN / TRANSCRIPT -->
+<section class="section" id="listen">
+  <div class="wrap">
+    <div class="listen">
+      <div class="sec-head center reveal" style="margin-bottom:0">
+        <span class="eyebrow">Hear it in action</span>
+        <h2 class="h-sec">Watch Voicely in action.</h2>
+        <p class="lead">Two real calls across two industries — an AI receptionist booking a medspa treatment, and a deep-cleaning booking for a home-services company. From hello to booked.</p>
+      </div>
+
+      <div class="demo-row">
+        <figure class="demo-item reveal d1">
+          <div class="demo-video">
+            <video playsinline preload="metadata" poster="demo-poster.jpg">
+              <source src="demo-web.mp4" type="video/mp4" />
+            </video>
+            <button class="demo-poster" type="button" aria-label="Play the medspa receptionist demo">
+              <span class="demo-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="demo-cap">Play demo &middot; answering &middot; booking &middot; FAQs</span>
+            </button>
+          </div>
+          <figcaption>AI Receptionist &middot; Medspa</figcaption>
+        </figure>
+
+        <figure class="demo-item reveal d2">
+          <div class="demo-video">
+            <video playsinline preload="metadata" poster="demo2-poster.jpg">
+              <source src="demo2-web.mp4" type="video/mp4" />
+            </video>
+            <button class="demo-poster" type="button" aria-label="Play the home-services deep cleaning demo">
+              <span class="demo-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="demo-cap">Play demo &middot; qualifying &middot; booking the job</span>
+            </button>
+          </div>
+          <figcaption>Booking a job &middot; Home services &middot; Deep cleaning</figcaption>
+        </figure>
+      </div>
+
+      <p class="lead reveal" style="text-align:center;margin:6px auto 0;font-size:15px">Prefer to read it? Here's how a typical call flows.</p>
+
+      <div class="card chatbox reveal d1" id="chatbox">
+        <div class="chat-head">
+          <div class="call-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/></svg>
+          </div>
+          <div class="call-meta"><b>Live call</b><span>Lux Medspa &middot; Tuesday, 9:42pm</span></div>
+          <div class="live">Recording</div>
+        </div>
+
+        <div class="chat-line caller" data-i="0">
+          <div><div class="chat-tag">Caller</div><div class="bubble">Hi, do you have any openings for a HydraFacial this week?</div></div>
+        </div>
+        <div class="chat-line ai" data-i="1">
+          <div><div class="chat-tag" style="text-align:right">Voicely AI</div><div class="bubble">We do! I can fit you in Thursday at 2pm or Friday at 10am — which works better for you?</div></div>
+        </div>
+        <div class="chat-line caller" data-i="2">
+          <div><div class="chat-tag">Caller</div><div class="bubble">Thursday at 2 is perfect.</div></div>
+        </div>
+        <div class="chat-line ai" data-i="3">
+          <div><div class="chat-tag" style="text-align:right">Voicely AI</div><div class="bubble">Booked you in for Thursday at 2pm. I've sent a confirmation text — reply there anytime to reschedule. See you then! 💆</div></div>
+        </div>
+
+        <div class="chat-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          Appointment booked &middot; 0 missed calls &middot; 38 seconds
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h-sec">Live in days, not months.</h2>
+      <p class="lead">No new software for your team to learn. We build it, you watch the calendar fill.</p>
+    </div>
+    <div class="steps">
+      <div class="card step reveal d1">
+        <div class="step-n">1</div>
+        <h3>Free discovery call</h3>
+        <p>We learn your business, your booking flow and your busiest gaps — then map the fastest win.</p>
+      </div>
+      <div class="card step reveal d2">
+        <div class="step-n">2</div>
+        <h3>We build your agent</h3>
+        <p>We train Voicely on your services, pricing and FAQs, and connect it to your calendar and phone number.</p>
+      </div>
+      <div class="card step reveal d3">
+        <div class="step-n">3</div>
+        <h3>Go live &amp; grow</h3>
+        <p>Your agent starts answering, reactivating and chasing leads. You get every call summarised in your inbox.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section" id="industries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Built for your industry</span>
+      <h2 class="h-sec">Tuned to how your<br>clients actually call.</h2>
+    </div>
+    <div class="niche-grid">
+      <article class="niche reveal d1">
+        <img src="medspa.png" alt="Medspa practitioner performing a facial treatment" loading="lazy" />
+        <div class="tint"></div><div class="shade"></div>
+        <div class="body">
+          <span class="kicker">Medspas</span>
+          <h3>Fill every treatment chair</h3>
+          <p>Capture after-hours enquiries and turn “just looking” into booked HydraFacials, Botox and consults.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Books treatments &amp; consults</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Handles pricing &amp; package questions</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Re-books no-shows automatically</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="niche reveal d2">
+        <img src="dental.png" alt="Dentist treating a patient in a dental clinic" loading="lazy" />
+        <div class="tint"></div><div class="shade"></div>
+        <div class="body">
+          <span class="kicker">Dental clinics</span>
+          <h3>Keep the schedule full</h3>
+          <p>Answer new-patient calls instantly, triage emergencies, and fill last-minute cancellations.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Books check-ups &amp; new patients</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Flags emergencies for callback</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Sends reminders that cut no-shows</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="niche reveal d3">
+        <img src="home-services.png" alt="Home-services technician installing a door lock" loading="lazy" />
+        <div class="tint"></div><div class="shade"></div>
+        <div class="body">
+          <span class="kicker">Home services</span>
+          <h3>Win the job on the first call</h3>
+          <p>While you're on a job, Voicely answers, qualifies, and books the estimate before the customer calls the next guy.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Captures jobs while you're on-site</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Qualifies &amp; books estimates</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Handles overflow &amp; after-hours</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="card stat-card reveal d1"><div class="n gt" data-count="62" data-suffix="%">0%</div><div class="l">of callers won't leave a voicemail</div></div>
+      <div class="card stat-card reveal d1"><div class="n gt" data-count="78" data-suffix="%">0%</div><div class="l">hire the business that answers first</div></div>
+      <div class="card stat-card reveal d2"><div class="n gt" data-count="24" data-suffix="/7">0</div><div class="l">always on — nights &amp; weekends</div></div>
+      <div class="card stat-card reveal d2"><div class="n gt" data-count="60" data-prefix="&lt;" data-suffix="s">0s</div><div class="l">to call back a brand-new lead</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Loved by local owners</span>
+      <h2 class="h-sec">Booked-out calendars,<br>not missed calls.</h2>
+    </div>
+    <div class="tgrid">
+      <figure class="card tcard reveal d1">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>We were missing calls every single evening. Within two weeks of switching on Voicely, our calendar was <span class="accent">fully booked</span> — and I haven't answered the front desk phone since.</blockquote>
+        <figcaption class="person">
+          <span class="ava"><img src="t-medspa.jpg" alt="Sarah Mitchell" loading="lazy" /></span>
+          <div><div class="pn">Sarah Mitchell</div><div class="pr">Owner, Lux Medspa</div></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card tcard reveal d2">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>New patients used to hit voicemail and call the next clinic down the road. Now every call gets answered and booked. It paid for itself in the <span class="accent">first week</span>.</blockquote>
+        <figcaption class="person">
+          <span class="ava"><img src="t-dental.jpg" alt="Dr. James Carter" loading="lazy" /></span>
+          <div><div class="pn">Dr. James Carter</div><div class="pr">Bright Smile Dental</div></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card tcard reveal d1">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>I'm under a sink half the day. Voicely answers, qualifies the job, and books the estimate before I'd ever get a chance to call back. <span class="accent">Total game changer.</span></blockquote>
+        <figcaption class="person">
+          <span class="ava"><img src="t-home.jpg" alt="Mike Torres" loading="lazy" /></span>
+          <div><div class="pn">Mike Torres</div><div class="pr">Torres Plumbing &amp; Heating</div></div>
+        </figcaption>
+      </figure>
+
+      <figure class="card tcard reveal d2">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>The database reactivation campaign brought back <span class="accent">23 old clients</span> in the first month — bookings we'd completely written off. I didn't lift a finger.</blockquote>
+        <figcaption class="person">
+          <span class="ava"><img src="t-wellness.jpg" alt="Amelia Brooks" loading="lazy" /></span>
+          <div><div class="pn">Amelia Brooks</div><div class="pr">Founder, Glow Aesthetics</div></div>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="reveal" style="text-align:center;margin-top:26px;font-size:12.5px;color:var(--muted-2)">Illustrative testimonials shown as placeholders — replace with your real client quotes and photos before launch.</p>
+  </div>
+</section>
+
+<!-- ABOUT / FOUNDER -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="me.jpg" alt="Massinissa Chabane, founder of Voicely.ai" loading="lazy" />
+        <div class="tint"></div><div class="shade"></div>
+        <span class="badge">Founder &amp; CEO</span>
+      </div>
+      <div class="about-body reveal d1">
+        <span class="eyebrow">About &middot; Meet the founder</span>
+        <h2 class="h-sec">Meet the founder</h2>
+        <p class="hi">Hey, I'm Massinissa.</p>
+        <p>I started Voicely.ai after seeing how many businesses were losing revenue because they couldn't respond to customers fast enough.</p>
+        <p>Missed calls, slow lead follow-ups, and outdated customer databases were costing businesses appointments and sales every single day.</p>
+        <p>That's why I created <span class="accent">Voicely.ai</span>. We build AI voice agents that answer inbound calls, make outbound calls, reactivate old customer databases, follow up with new leads in seconds, and automate customer conversations 24/7.</p>
+        <p>Our goal is simple: help businesses respond faster, book more appointments, recover lost opportunities, and grow — without hiring additional staff.</p>
+        <div class="about-actions">
+          <a href="#book" class="btn btn-primary">Book a free discovery call</a>
+          <a href="mailto:massinissachabane18@gmail.com" class="btn btn-ghost">Email me directly</a>
+        </div>
+        <div class="about-sign">
+          <div>
+            <div class="nm">Massinissa Chabane</div>
+            <div class="rl">Founder &amp; CEO, Voicely.ai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="section" id="book">
+  <div class="wrap">
+    <div class="book reveal">
+      <div class="book-grid">
+        <div>
+          <span class="eyebrow">Free discovery call</span>
+          <h2>See your AI receptionist<br>answer a call — live.</h2>
+          <p class="lead">In 20 minutes we'll map exactly where you're losing calls and clients, and show you Voicely handling a real call for your business. No pressure, no jargon.</p>
+          <ul class="book-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> A live demo using your business details</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Your missed-revenue number, calculated</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> A clear plan to go live in days</li>
+          </ul>
+
+          <div class="owner">
+            <img src="me.jpg" alt="Massinissa Chabane, founder of Voicely.ai" />
+            <div class="oi">
+              <b>You'll talk with Massinissa</b>
+              <span>Founder, Voicely.ai</span>
+            </div>
+          </div>
+          <a class="owner-email" href="mailto:massinissachabane18@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            massinissachabane18@gmail.com
+          </a>
+        </div>
+
+        <div class="cal-embed" id="cal-inline" aria-label="Booking calendar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Questions, answered</span>
+      <h2 class="h-sec">The things owners ask us first.</h2>
+    </div>
+    <div class="faq reveal d1">
+      <div class="faq-item">
+        <button class="faq-q">Will it sound like a robot? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>No. Voicely uses natural, human-sounding voices with real conversational flow — warmth, pauses, and your brand's tone. Most callers just feel well looked after. We're always transparent if someone asks whether they're speaking to an AI.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Why not just use voicemail? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Because most callers won't leave one — around 8 in 10 hang up on voicemail and call the next business instead. Voicely actually answers, holds a real conversation, and books the appointment, so the lead never slips away.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can it book appointments or jobs in my calendar? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Yes. Voicely connects to the calendar and booking tools you already use and writes appointments or jobs in real time — no double-booking, no manual entry, and nothing new for your team to learn. It works with your existing business number too.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can it handle cancellations and reschedules? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Absolutely. Callers can cancel, move, or rebook right over the phone and your calendar updates instantly. Voicely can also send reminders and offer the freed-up slot to other clients, so your schedule stays full.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How fast can we go live? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Most clients are live within a few days of the discovery call. We handle the build and training; you just review and approve before it goes live.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What happens with calls it can't handle? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Voicely follows rules you set: it can transfer to a team member, take a detailed message, or flag urgent calls for an immediate callback. You get a summary of every call.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is it just for inbound calls? <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>No — Voicely also makes outbound calls. It can reactivate your old client database and call new leads within seconds of an ad click or form fill, so you're always first to the phone.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <img src="logoss.png" alt="Voicely.ai" class="brand-logo" />
+        <p>AI voice agents that answer every call, reactivate every lead, and book appointments around the clock — for medspas, dental clinics and home-service businesses.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#solutions">AI Receptionist</a>
+          <a href="#solutions">Database Reactivation</a>
+          <a href="#solutions">Speed-to-Lead</a>
+          <a href="#calculator">Missed-call calculator</a>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <a href="#industries">Medspas</a>
+          <a href="#industries">Dental clinics</a>
+          <a href="#industries">Home services</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="#book">Book a call</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:massinissachabane18@gmail.com">massinissachabane18@gmail.com</a>
+          <a href="https://cal.com/massinissa-chabane-knsxep/free-discovery-call" target="_blank" rel="noopener">Book a free discovery call</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Voicely.ai — AI Agency. All rights reserved.</span>
+      <span>Built for businesses that hate missing calls.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =========================================================
+     WEBGL PLASMA SHADER (hero background)
+  ========================================================= */
+  (function(){
+    var canvas = document.getElementById('shader');
+    if(!canvas) return;
+    var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if(!gl) return; // CSS gradient fallback shows through
+
+    var vs = 'attribute vec4 aVertexPosition;void main(){gl_Position=aVertexPosition;}';
+    var fs = [
+      'precision highp float;',
+      'uniform vec2 iResolution; uniform float iTime;',
+      'const float overallSpeed=0.18;',
+      'const float gridSmoothWidth=0.015; const float axisWidth=0.05;',
+      'const float majorLineWidth=0.025; const float minorLineWidth=0.0125;',
+      'const float majorLineFrequency=5.0; const float minorLineFrequency=1.0;',
+      'const float scale=5.0;',
+      'const vec4 lineColor=vec4(0.32,0.46,1.0,1.0);',
+      'const float minLineWidth=0.01; const float maxLineWidth=0.2;',
+      'const float lineSpeed=1.0*overallSpeed; const float lineAmplitude=1.0; const float lineFrequency=0.2;',
+      'const float warpSpeed=0.2*overallSpeed; const float warpFrequency=0.5; const float warpAmplitude=1.0;',
+      'const float offsetFrequency=0.5; const float offsetSpeed=1.33*overallSpeed;',
+      'const float minOffsetSpread=0.6; const float maxOffsetSpread=2.0;',
+      'const int linesPerGroup=16;',
+      '#define drawCircle(pos,radius,coord) smoothstep(radius+gridSmoothWidth,radius,length(coord-(pos)))',
+      '#define drawSmoothLine(pos,halfWidth,t) smoothstep(halfWidth,0.0,abs(pos-(t)))',
+      '#define drawCrispLine(pos,halfWidth,t) smoothstep(halfWidth+gridSmoothWidth,halfWidth,abs(pos-(t)))',
+      '#define drawPeriodicLine(freq,width,t) drawCrispLine(freq/2.0,width,abs(mod(t,freq)-(freq)/2.0))',
+      'float random(float t){return (cos(t)+cos(t*1.3+1.3)+cos(t*1.4+1.4))/3.0;}',
+      'float getPlasmaY(float x,float hf,float offset){return random(x*lineFrequency+iTime*lineSpeed)*hf*lineAmplitude+offset;}',
+      'void main(){',
+      '  vec2 fragCoord=gl_FragCoord.xy; vec4 fragColor;',
+      '  vec2 uv=fragCoord.xy/iResolution.xy;',
+      '  vec2 space=(fragCoord-iResolution.xy/2.0)/iResolution.x*2.0*scale;',
+      '  float horizontalFade=1.0-(cos(uv.x*6.28)*0.5+0.5);',
+      '  float verticalFade=1.0-(cos(uv.y*6.28)*0.5+0.5);',
+      '  space.y+=random(space.x*warpFrequency+iTime*warpSpeed)*warpAmplitude*(0.5+horizontalFade);',
+      '  space.x+=random(space.y*warpFrequency+iTime*warpSpeed+2.0)*warpAmplitude*horizontalFade;',
+      '  vec4 lines=vec4(0.0);',
+      '  vec4 bgColor1=vec4(0.03,0.03,0.10,1.0);',
+      '  vec4 bgColor2=vec4(0.16,0.06,0.30,1.0);',
+      '  for(int l=0;l<linesPerGroup;l++){',
+      '    float nIdx=float(l)/float(linesPerGroup);',
+      '    float offsetTime=iTime*offsetSpeed;',
+      '    float offsetPosition=float(l)+space.x*offsetFrequency;',
+      '    float rand=random(offsetPosition+offsetTime)*0.5+0.5;',
+      '    float halfWidth=mix(minLineWidth,maxLineWidth,rand*horizontalFade)/2.0;',
+      '    float offset=random(offsetPosition+offsetTime*(1.0+nIdx))*mix(minOffsetSpread,maxOffsetSpread,horizontalFade);',
+      '    float linePosition=getPlasmaY(space.x,horizontalFade,offset);',
+      '    float line=drawSmoothLine(linePosition,halfWidth,space.y)/2.0+drawCrispLine(linePosition,halfWidth*0.15,space.y);',
+      '    float circleX=mod(float(l)+iTime*lineSpeed,25.0)-12.0;',
+      '    vec2 circlePosition=vec2(circleX,getPlasmaY(circleX,horizontalFade,offset));',
+      '    float circle=drawCircle(circlePosition,0.01,space)*4.0;',
+      '    line=line+circle;',
+      '    lines+=line*lineColor*rand;',
+      '  }',
+      '  fragColor=mix(bgColor1,bgColor2,uv.x);',
+      '  fragColor*=verticalFade;',
+      '  fragColor.a=1.0;',
+      '  fragColor+=lines*0.85;',
+      '  gl_FragColor=fragColor;',
+      '}'
+    ].join('\n');
+
+    function compile(type, src){
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ console.warn(gl.getShaderInfoLog(s)); return null; }
+      return s;
+    }
+    var prog = gl.createProgram();
+    var v = compile(gl.VERTEX_SHADER, vs), f = compile(gl.FRAGMENT_SHADER, fs);
+    if(!v || !f) return;
+    gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ console.warn(gl.getProgramInfoLog(prog)); return; }
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, 'aVertexPosition');
+    var uRes = gl.getUniformLocation(prog, 'iResolution');
+    var uTime = gl.getUniformLocation(prog, 'iTime');
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    function resize(){
+      var w = canvas.clientWidth || window.innerWidth;
+      var h = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    var start = Date.now();
+    function draw(t){
+      gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, t);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aPos);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    if(reduce){
+      draw(12.0); // single static frame, no animation
+    } else {
+      (function loop(){ draw((Date.now()-start)/1000); requestAnimationFrame(loop); })();
+    }
+  })();
+
+  /* ---------- waveform bars ---------- */
+  (function(){
+    var wave = document.getElementById('wave');
+    if(!wave) return;
+    var n = 28;
+    for(var i=0;i<n;i++){
+      var b = document.createElement('i');
+      var d = (Math.sin(i/n*Math.PI)*0.6+0.4); // taller in middle
+      b.style.animationDelay = (i*0.045)+'s';
+      b.style.animationDuration = (0.9 + (i%5)*0.12)+'s';
+      b.style.height = (14 + d*22)+'px';
+      wave.appendChild(b);
+    }
+  })();
+
+  /* ---------- nav scroll state ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+  });
+
+  /* ---------- tubelight navbar ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var lamp = document.getElementById('tabLamp');
+  var activeBtn = null;
+
+  function moveLamp(btn){
+    if(!btn || !lamp) return;
+    lamp.style.left = btn.offsetLeft + 'px';
+    lamp.style.width = btn.offsetWidth + 'px';
+    lamp.classList.add('on');
+  }
+  function setActive(btn){
+    if(!btn) return;
+    activeBtn = btn;
+    tabBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+    moveLamp(btn);
+  }
+
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-target');
+      if(!expanded) expandNow();
+      setActive(btn);
+      var el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          var btn = tabBtns.filter(function(b){ return b.getAttribute('data-target') === id; })[0];
+          setActive(btn);
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    ['calculator','solutions','how','industries','about','faq'].forEach(function(id){
+      var el = document.getElementById(id); if(el) spy.observe(el);
+    });
+  }
+  window.addEventListener('resize', function(){ if(activeBtn) moveLamp(activeBtn); });
+
+  /* =========================================================
+     SCROLL-TO-EXPAND HERO
+  ========================================================= */
+  var media = document.getElementById('expandMedia');
+  var titles = document.querySelectorAll('#heroTitle h1');
+  var reveal = document.getElementById('heroReveal');
+  var cue = document.getElementById('heroCue');
+  var hero = document.getElementById('hero');
+
+  var progress = 0;
+  var expanded = false;
+  var isMobile = window.innerWidth < 768;
+  var touchStartY = 0;
+
+  function render(){
+    var w = 320 + progress * (isMobile ? 480 : 1180);
+    var h = 430 + progress * (isMobile ? 260 : 380);
+    media.style.width = w + 'px';
+    media.style.height = h + 'px';
+    media.style.borderRadius = (24 + progress*8) + 'px';
+    var tx = progress * (isMobile ? 42 : 32);
+    titles.forEach(function(t){
+      var dir = t.getAttribute('data-side') === 'left' ? -1 : 1;
+      t.style.transform = 'translateX(' + (dir*tx) + 'vw)';
+      t.style.opacity = String(1 - progress*0.85);
+    });
+    cue.style.opacity = String(1 - progress*1.4);
+  }
+
+  function setExpanded(v){
+    expanded = v;
+    document.body.style.overflow = v ? '' : 'hidden';
+    if(v){ reveal.classList.add('show'); }
+  }
+
+  function expandNow(){
+    progress = 1; render(); setExpanded(true);
+  }
+
+  if(reduce){
+    expandNow();
+  } else {
+    // lock scroll until expanded
+    document.body.style.overflow = 'hidden';
+    render();
+
+    function bump(delta){
+      if(expanded){
+        if(delta < 0 && window.scrollY <= 4){ setExpanded(false); }
+        return false;
+      }
+      progress = Math.min(Math.max(progress + delta*0.0009, 0), 1);
+      render();
+      if(progress >= 1){ setExpanded(true); }
+      else if(progress < 0.72){ reveal.classList.remove('show'); }
+      return true;
+    }
+
+    window.addEventListener('wheel', function(e){
+      if(!expanded){ e.preventDefault(); bump(e.deltaY); }
+      else if(e.deltaY < 0 && window.scrollY <= 4){ /* allow contract */ bump(e.deltaY); }
+    }, {passive:false});
+
+    window.addEventListener('touchstart', function(e){ touchStartY = e.touches[0].clientY; }, {passive:true});
+    window.addEventListener('touchmove', function(e){
+      if(expanded) return;
+      var dy = touchStartY - e.touches[0].clientY;
+      e.preventDefault();
+      bump(dy * (dy<0 ? 8 : 5));
+      touchStartY = e.touches[0].clientY;
+    }, {passive:false});
+
+    // keep pinned at top while collapsed
+    window.addEventListener('scroll', function(){ if(!expanded) window.scrollTo(0,0); });
+  }
+
+  // Any in-page link should release the hero first, then jump
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(!expanded) expandNow();
+    });
+  });
+
+  window.addEventListener('resize', function(){ isMobile = window.innerWidth < 768; render(); });
+
+  /* =========================================================
+     CALCULATOR
+  ========================================================= */
+  var calls = document.getElementById('calls');
+  var missed = document.getElementById('missed');
+  var value = document.getElementById('value');
+  var callsVal = document.getElementById('callsVal');
+  var missedVal = document.getElementById('missedVal');
+  var valueVal = document.getElementById('valueVal');
+  var lossMonth = document.getElementById('lossMonth');
+  var lossYear = document.getElementById('lossYear');
+  var missedCalls = document.getElementById('missedCalls');
+  var missedCallsYr = document.getElementById('missedCallsYr');
+  var recover = document.getElementById('recover');
+  var BOOK_RATE = 0.40;
+
+  function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fill(el){
+    var min = +el.min, max = +el.max;
+    var pct = (el.value - min) / (max - min) * 100;
+    el.style.setProperty('--fill', pct + '%');
+  }
+
+  function calc(){
+    var c = +calls.value, m = +missed.value, v = +value.value;
+    [calls, missed, value].forEach(fill);
+    callsVal.textContent = c;
+    missedVal.textContent = m + '%';
+    valueVal.textContent = '$' + v.toLocaleString('en-US');
+
+    var missedPerMonth = c * (m/100) * 4.33;
+    var lostMonth = missedPerMonth * BOOK_RATE * v;
+
+    lossMonth.textContent = fmt(lostMonth);
+    lossYear.textContent = fmt(lostMonth*12) + ' / year';
+    missedCalls.textContent = Math.round(missedPerMonth).toLocaleString('en-US');
+    missedCallsYr.textContent = Math.round(missedPerMonth*12).toLocaleString('en-US');
+    recover.textContent = fmt(lostMonth) + ' / month recovered';
+  }
+  if(calls){
+    [calls, missed, value].forEach(function(el){ el.addEventListener('input', calc); });
+    calc();
+  }
+
+  /* =========================================================
+     DEMO VIDEO — click poster to play
+  ========================================================= */
+  (function(){
+    var players = document.querySelectorAll('.demo-video');
+    players.forEach(function(wrap){
+      var video = wrap.querySelector('video');
+      var poster = wrap.querySelector('.demo-poster');
+      if(!video || !poster) return;
+      poster.addEventListener('click', function(){
+        // pause any other playing demo
+        players.forEach(function(other){
+          if(other !== wrap){ var v = other.querySelector('video'); if(v){ v.pause(); } }
+        });
+        wrap.classList.add('playing');
+        video.controls = true;
+        var p = video.play();
+        if(p && p.catch){ p.catch(function(){ /* file missing / blocked */ }); }
+      });
+      video.addEventListener('ended', function(){
+        wrap.classList.remove('playing');
+        video.controls = false;
+      });
+    });
+  })();
+
+  /* =========================================================
+     TRANSCRIPT — staggered reveal of chat lines
+  ========================================================= */
+  (function(){
+    var box = document.getElementById('chatbox');
+    if(!box) return;
+    var lines = box.querySelectorAll('.chat-line');
+    function play(){
+      lines.forEach(function(line, i){
+        setTimeout(function(){ line.classList.add('show'); }, reduce ? 0 : 350 + i*650);
+      });
+    }
+    if('IntersectionObserver' in window && !reduce){
+      var io3 = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ play(); io3.unobserve(en.target); } });
+      }, {threshold:0.3});
+      io3.observe(box);
+    } else {
+      play();
+    }
+  })();
+
+  /* =========================================================
+     FAQ
+  ========================================================= */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+  });
+
+  /* =========================================================
+     REVEAL ON SCROLL
+  ========================================================= */
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* =========================================================
+     COUNT-UP STATS
+  ========================================================= */
+  function countUp(el){
+    var target = +el.getAttribute('data-count');
+    var suffix = el.getAttribute('data-suffix') || '';
+    var prefix = el.getAttribute('data-prefix') || '';
+    var dur = 1200, t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.innerHTML = prefix + Math.round(target*eased) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && !reduce){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ countUp(en.target); io2.unobserve(en.target); }
+      });
+    }, {threshold:0.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){ io2.observe(el); });
+  } else {
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      el.innerHTML = (el.getAttribute('data-prefix')||'') + el.getAttribute('data-count') + (el.getAttribute('data-suffix')||'');
+    });
+  }
+
+  /* year */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+
+<!-- Cal.com inline embed -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "free-discovery-call", { origin: "https://app.cal.com" });
+  Cal.ns["free-discovery-call"]("inline", {
+    elementOrSelector: "#cal-inline",
+    config: { layout: "month_view", theme: "light" },
+    calLink: "massinissa-chabane-knsxep/free-discovery-call",
+  });
+  Cal.ns["free-discovery-call"]("ui", {
+    theme: "light",
+    cssVarsPerTheme: { light: { "cal-brand": "#6B4DF0" } },
+    hideEventTypeDetails: false,
+    layout: "month_view",
+  });
+</script>
+</body>
+</html>

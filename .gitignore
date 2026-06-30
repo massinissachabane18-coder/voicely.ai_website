@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Dev/build artifacts
+temporary screenshots/
+scratchpad/
+
+# Large source videos (exceed GitHub's 100MB/file limit) — site uses *-web.mp4
+demo.mp4
+demo2.mp4
+
+# Stray screenshots / OS files
+Screenshot *.png
+.DS_Store
+Thumbs.db
